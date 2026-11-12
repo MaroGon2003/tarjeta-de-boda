@@ -1,0 +1,6 @@
+{
+  "name": "Boda Rubén & Laura Sofía - Invitación Digital",
+  "description": "Invitación digital interactiva para la boda de Rubén y Laura Sofía en Marinilla, Antioquia. Ceremonia holística, cuenta regresiva y confirmación RSVP vía WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Boda Rubén & Laura Sofía | Invitación Digital</title>
+  <meta name="description" content="Acompáñanos a celebrar nuestra boda. Domingo 31 de Enero de 2027 en Marinilla, Antioquia. Confirma tu asistencia aquí." />
+  <meta property="og:title" content="Boda Rubén & Laura Sofía | Nuestra Boda" />
+  <meta property="og:description" content="Invitación digital para la boda de Rubén y Laura Sofía. Ceremonia holística y recepción en Spa Holístico by Laura Sofía." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/aistudio/IMG_5874_e0b3bdd4.JPEG" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================
+       VARIABLES DE COLOR Y TIPOGRAFÍA
+       ========================================================== */
+    :root {
+      --bg-cream: #FBF9F5;
+      --bg-card: #FFFFFF;
+      --bg-envelope: #F4EFEA;
+      --bg-envelope-dark: #E8DFD6;
+      --eucalyptus-dark: #233D31;
+      --eucalyptus: #2D5242;
+      --eucalyptus-light: #527565;
+      --sage: #8EA89D;
+      --sage-soft: #EBF1EE;
+      --gold: #C5A059;
+      --gold-light: #E5CCA0;
+      --gold-dark: #9A7737;
+      --gold-gradient: linear-gradient(135deg, #DFBE82 0%, #C5A059 50%, #A8823B 100%);
+      --nequi-purple: #20002A;
+      --nequi-pink: #DA0081;
+      --wax-gradient: radial-gradient(circle at 35% 35%, #DAB268 0%, #B88939 55%, #8C621E 100%);
+      --text-main: #242E28;
+      --text-muted: #66756D;
+      --border-soft: rgba(197, 160, 89, 0.25);
+      --shadow-soft: 0 10px 30px -10px rgba(35, 61, 49, 0.08);
+      --shadow-envelope: 0 25px 50px -12px rgba(35, 61, 49, 0.25);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: var(--font-body);
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-cream);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(142, 168, 157, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(197, 160, 89, 0.08) 0%, transparent 40%);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Patrón de textura papel */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: radial-gradient(#d3c8b8 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ==========================================================
+       BOTÓN FLOTANTE DE MÚSICA
+       ========================================================== */
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--eucalyptus);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .music-btn:hover {
+      transform: scale(1.08);
+      border-color: var(--gold);
+    }
+    .music-btn.playing {
+      color: var(--gold-dark);
+      animation: musicPulse 2s infinite ease-in-out;
+    }
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(197, 160, 89, 0); }
+    }
+
+    /* ==========================================================
+       HERO & SOBRE INTERACTIVO (ENVELOPE INTRO)
+       ========================================================== */
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-cream);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+    }
+    .intro-screen.opened-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-header {
+      text-align: center;
+      margin-bottom: 24px;
+      animation: fadeInDown 1s ease-out;
+    }
+    .intro-pretitle {
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6.5vw, 3.2rem);
+      color: var(--eucalyptus-dark);
+      font-weight: 500;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+
+    /* Contenedor del Sobre 3D */
+    .envelope-stage {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 360px;
+      height: 250px;
+      position: relative;
+      margin: 10px auto 20px;
+      cursor: pointer;
+    }
+
+    .envelope-box {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s ease;
+    }
+    .envelope-stage:hover .envelope-box {
+      transform: translateY(-4px);
+    }
+
+    /* Base trasera del sobre */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: #ECE5DC;
+      border-radius: 12px;
+      box-shadow: var(--shadow-envelope);
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      z-index: 1;
+    }
+
+    /* Tarjeta interior */
+    .envelope-letter {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      right: 14px;
+      height: 220px;
+      background: #FFFFFF;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s;
+      transform: translateY(0);
+      background-image: radial-gradient(circle at center, #FFFFFF 0%, #FCFAF7 100%);
+    }
+
+    .letter-monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+    .letter-names {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--eucalyptus-dark);
+      line-height: 1.2;
+    }
+    .letter-date {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+    .letter-sub {
+      font-size: 0.7rem;
+      color: #7F8C85;
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    /* Solapas del sobre */
+    .envelope-pocket-left {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      clip-path: polygon(0 0, 0 100%, 50% 50%);
+      background: #F5EFE7;
+      border-radius: 12px 0 0 12px;
+      pointer-events: none;
+    }
+    .envelope-pocket-right {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      clip-path: polygon(100% 0, 100% 100%, 50% 50%);
+      background: #EFE8DE;
+      border-radius: 0 12px 12px 0;
+      pointer-events: none;
+    }
+    .envelope-pocket-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      clip-path: polygon(0 100%, 100% 100%, 50% 50%);
+      background: #F7F1E9;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.03);
+      pointer-events: none;
+    }
+
+    /* Solapa superior abatible */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 140px;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(180deg, #EFE8DE 0%, #E3D9CC 100%);
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 5;
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 6px 15px rgba(35, 61, 49, 0.12);
+    }
+
+    /* Sello de Lacre */
+    .wax-seal {
+      position: absolute;
+      top: 110px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--wax-gradient);
+      box-shadow: 0 6px 14px rgba(138, 98, 30, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.4), inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.5s ease;
+      animation: pulseSeal 2.5s infinite ease-in-out;
+    }
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.5);
+    }
+    .wax-seal-text {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #5A3F0E;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.05); box-shadow: 0 8px 22px rgba(184, 137, 57, 0.6); }
+    }
+
+    /* Estado de Sobre Abierto */
+    .envelope-box.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+      transition-delay: 0.1s;
+    }
+    .envelope-box.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+      pointer-events: none;
+    }
+    .envelope-box.is-open .envelope-letter {
+      transform: translateY(-90px);
+      transition-delay: 0.5s;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .tap-hint {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--eucalyptus);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-top: 24px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .tap-hint svg {
+      animation: bounceY 1.8s infinite;
+    }
+    @keyframes bounceY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* ==========================================================
+       CONTENEDOR PRINCIPAL DE LA INVITACIÓN
+       ========================================================== */
+    .main-container {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      background: var(--bg-card);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.05);
+      position: relative;
+      z-index: 10;
+      padding-bottom: 70px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .main-container {
+        margin: 30px auto;
+        border-radius: 24px;
+        border: 1px solid var(--border-soft);
+        overflow: hidden;
+      }
+    }
+
+    /* ENCABEZADO BOTÁNICO */
+    .botanical-header {
+      padding: 48px 24px 28px;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(180deg, #FAF7F2 0%, #FFFFFF 100%);
+      overflow: hidden;
+    }
+    .botanical-corner {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .corner-tl { top: 0; left: 0; }
+    .corner-tr { top: 0; right: 0; transform: scaleX(-1); }
+
+    .wedding-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .names-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 7.5vw, 3.4rem);
+      line-height: 1.1;
+      font-weight: 500;
+      color: var(--eucalyptus-dark);
+      margin: 6px 0 10px;
+      text-wrap: balance;
+    }
+    .names-ampersand {
+      font-family: var(--font-script);
+      font-size: 1.1em;
+      color: var(--gold);
+      margin: 0 4px;
+    }
+
+    .event-main-date {
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .event-main-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Marco ovalado / arco de la foto */
+    .photo-wrapper {
+      position: relative;
+      width: 250px;
+      height: 330px;
+      margin: 24px auto 18px;
+    }
+    .photo-frame-border {
+      position: absolute;
+      inset: -8px;
+      border-radius: 135px;
+      border: 1px solid var(--gold);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .photo-frame-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 125px;
+      overflow: hidden;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 16px 36px rgba(35, 61, 49, 0.15);
+      position: relative;
+      background: #ECE5DC;
+    }
+    .photo-frame-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 32%;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .photo-wrapper:hover .photo-frame-inner img {
+      transform: scale(1.04);
+    }
+
+    /* Divisor elegante */
+    .floral-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px auto;
+      color: var(--gold);
+      max-width: 240px;
+    }
+    .floral-divider::before,
+    .floral-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .quote-box {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 390px;
+      margin: 8px auto 0;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================
+       AVISO DE PUNTUALIDAD ESPECIAL
+       ========================================================== */
+    .punctuality-card {
+      margin: 0 20px 24px;
+      background: #FAF6ED;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(197, 160, 89, 0.08);
+    }
+    .punctuality-icon {
+      color: var(--gold-dark);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .punctuality-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+    .punctuality-text {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #3C4B43;
+    }
+
+    /* ==========================================================
+       CUENTA REGRESIVA (COUNTDOWN TIMER)
+       ========================================================== */
+    .countdown-section {
+      padding: 32px 20px;
+      background: #FAF7F2;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      text-align: center;
+    }
+    .section-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      color: var(--eucalyptus-dark);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+    .countdown-item {
+      background: #FFFFFF;
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      border-radius: 12px;
+      padding: 12px 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .countdown-number {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--eucalyptus-dark);
+      line-height: 1;
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+    .countdown-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: block;
+      font-weight: 600;
+    }
+
+    .calendar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: transparent;
+      border: 1px solid var(--eucalyptus);
+      color: var(--eucalyptus);
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .calendar-btn:hover {
+      background: var(--eucalyptus);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(35, 61, 49, 0.18);
+    }
+
+    /* ==========================================================
+       DETALLES DEL EVENTO (LUGAR ÚNICO)
+       ========================================================== */
+    .details-section {
+      padding: 40px 20px 30px;
+      text-align: center;
+    }
+
+    .venue-card-single {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 30px 22px;
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .venue-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      background: #EBF1EE;
+      color: var(--eucalyptus);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .venue-icon-badge {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: #FAF7F2;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-dark);
+    }
+
+    .venue-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--eucalyptus-dark);
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .venue-times-box {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 14px 0 16px;
+      padding: 12px;
+      background: #FAF7F2;
+      border-radius: 12px;
+    }
+    .venue-time-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--eucalyptus-dark);
+    }
+    .venue-time-item span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .venue-address {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .venue-subaddress {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .venue-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 280px;
+      padding: 12px 20px;
+      background: var(--eucalyptus);
+      color: #FFFFFF;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(45, 82, 66, 0.2);
+    }
+    .btn-map:hover {
+      background: var(--eucalyptus-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(45, 82, 66, 0.3);
+    }
+
+    .btn-copy-address {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: transparent;
+      border: 1px dashed var(--border-soft);
+      border-radius: 20px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-copy-address:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    /* ==========================================================
+       DRESS CODE & RECOMENDACIONES
+       ========================================================== */
+    .dresscode-section {
+      padding: 36px 20px;
+      background: #FAF7F2;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      text-align: center;
+    }
+    .dresscode-box {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 26px 20px;
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .dresscode-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 20px;
+      background: #EBF1EE;
+      color: var(--eucalyptus);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .dresscode-main {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--eucalyptus-dark);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .dresscode-text {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .reservation-banner {
+      background: #FFF5F5;
+      border: 1px solid #F5C6CB;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      color: #721C24;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .jacket-banner {
+      background: #F0F4F8;
+      border: 1px solid #D1DFEC;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0 6px;
+      color: #244B6E;
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================
+       ITINERARIO COMPLETO
+       ========================================================== */
+    .itinerary-section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .timeline {
+      position: relative;
+      max-width: 400px;
+      margin: 28px auto 0;
+      padding-left: 20px;
+      text-align: left;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 36px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold) 0%, var(--sage) 100%);
+      opacity: 0.5;
+    }
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+    .timeline-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-dark);
+      z-index: 2;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .timeline-content {
+      padding-top: 4px;
+    }
+    .timeline-time {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      letter-spacing: 0.05em;
+      display: block;
+    }
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--eucalyptus-dark);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+    .timeline-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================
+       REGALOS: LLUVIA DE SOBRES / NEQUI
+       ========================================================== */
+    .gifts-section {
+      padding: 36px 20px;
+      background: #FAF7F2;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      text-align: center;
+    }
+    .nequi-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid rgba(197, 160, 89, 0.25);
+      max-width: 440px;
+      margin: 18px auto 0;
+      text-align: left;
+      box-shadow: var(--shadow-soft);
+    }
+    .nequi-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+    }
+    .nequi-tag-badge {
+      background: var(--nequi-purple);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .nequi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(197, 160, 89, 0.2);
+      font-size: 0.88rem;
+    }
+    .nequi-row:last-child {
+      border-bottom: none;
+    }
+    .nequi-label {
+      color: var(--text-muted);
+    }
+    .nequi-value {
+      font-weight: 700;
+      color: var(--eucalyptus-dark);
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+    }
+    .copy-btn {
+      background: #EBF1EE;
+      color: var(--eucalyptus);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover {
+      background: var(--eucalyptus);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================
+       FORMULARIO RSVP Y WHATSAPP
+       ========================================================== */
+    .rsvp-section {
+      padding: 44px 20px 20px;
+      text-align: center;
+    }
+    .rsvp-deadline-pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: #FAF2E3;
+      border: 1px solid var(--border-soft);
+      color: var(--gold-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .rsvp-form {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 30px 22px;
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      box-shadow: 0 10px 30px rgba(35, 61, 49, 0.08);
+      max-width: 440px;
+      margin: 20px auto 0;
+      text-align: left;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--eucalyptus-dark);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background: #FDFCFB;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--eucalyptus);
+      box-shadow: 0 0 0 3px rgba(45, 82, 66, 0.12);
+      background: #FFFFFF;
+    }
+
+    .attendance-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .attendance-btn {
+      padding: 12px 8px;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      border-radius: 10px;
+      background: #FDFCFB;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .attendance-btn.active {
+      border-color: var(--eucalyptus);
+      background: #EBF1EE;
+      color: var(--eucalyptus-dark);
+      box-shadow: 0 2px 8px rgba(45, 82, 66, 0.1);
+    }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      background: #25D366;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+      margin-top: 24px;
+      text-decoration: none;
+    }
+    .btn-whatsapp:hover {
+      background: #20BD5A;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+    }
+    .btn-whatsapp:active {
+      transform: scale(0.98);
+    }
+
+    /* ==========================================================
+       FOOTER
+       ========================================================== */
+    .footer-section {
+      text-align: center;
+      padding: 40px 20px 20px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%);
+    }
+    .footer-names {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--eucalyptus-dark);
+    }
+    .footer-thanks {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-size: 1.1rem;
+    }
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 24px;
+      background: transparent;
+      border: 1px dashed var(--border-soft);
+      padding: 8px 16px;
+      border-radius: 20px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .replay-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    /* Toast emergente */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--eucalyptus-dark);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================
+       CONTROL FLOTANTE DE MÚSICA
+       ========================================================== -->
+  <button id="musicToggleBtn" class="music-btn" aria-label="Música de fondo" title="Música de fondo">
+    <svg id="musicIconOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+    <svg id="musicIconOff" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="1" y1="1" x2="23" y2="23"></line>
+      <path d="M9 9v9a3 3 0 1 1-3-3h3"></path>
+      <path d="M19 19a3 3 0 1 1-3-3h3V5L12 6.5"></path>
+    </svg>
+  </button>
+
+  <!-- ==========================================================
+       PANTALLA INICIAL: SOBRE 3D INTERACTIVO
+       ========================================================== -->
+  <section id="introScreen" class="intro-screen">
+    <div class="intro-header">
+      <span class="intro-pretitle">Nos Casamos</span>
+      <h1 class="intro-title">Rubén y Laura Sofía</h1>
+    </div>
+
+    <!-- Escenario del Sobre -->
+    <div class="envelope-stage" id="envelopeTrigger">
+      <div class="envelope-box" id="envelopeBox">
+        <div class="envelope-back"></div>
+
+        <!-- Tarjeta interior que se desliza -->
+        <div class="envelope-letter">
+          <div class="letter-monogram">R&L</div>
+          <div class="letter-names">Rubén & Laura Sofía</div>
+          <div class="letter-date">31 · Enero · 2027 · 3:00 PM</div>
+          <div class="letter-sub">Ceremonia Holística & Recepción · Marinilla</div>
+          <p style="font-size: 0.72rem; color: #7F8C85; margin-top: 6px; font-style: italic;">
+            "La unión de dos almas en armonía"
+          </p>
+        </div>
+
+        <div class="envelope-pocket-left"></div>
+        <div class="envelope-pocket-right"></div>
+        <div class="envelope-pocket-bottom"></div>
+        <div class="envelope-flap"></div>
+
+        <!-- Sello de lacre -->
+        <div class="wax-seal" id="waxSeal">
+          <span class="wax-seal-text">R&L</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tap-hint" id="tapHint">
+      <span>Toca el sobre para abrir</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       CONTENIDO PRINCIPAL DE LA INVITACIÓN
+       ========================================================== -->
+  <main class="main-container" id="invitationContent">
+
+    <!-- ENCABEZADO BOTÁNICO -->
+    <header class="botanical-header">
+      <svg class="botanical-corner corner-tl" viewBox="0 0 100 100" fill="none" stroke="#8EA89D" stroke-width="1.5">
+        <path d="M5,5 Q40,10 50,50 Q60,90 95,95" stroke-linecap="round"/>
+        <path d="M20,15 C25,5 40,8 35,22 C30,30 18,22 20,15 Z" fill="#EBF1EE"/>
+        <path d="M38,30 C48,22 58,32 50,42 C42,48 32,40 38,30 Z" fill="#EBF1EE"/>
+        <path d="M55,55 C65,48 76,56 70,68 C62,75 50,68 55,55 Z" fill="#EBF1EE"/>
+      </svg>
+      <svg class="botanical-corner corner-tr" viewBox="0 0 100 100" fill="none" stroke="#8EA89D" stroke-width="1.5">
+        <path d="M5,5 Q40,10 50,50 Q60,90 95,95" stroke-linecap="round"/>
+        <path d="M20,15 C25,5 40,8 35,22 C30,30 18,22 20,15 Z" fill="#EBF1EE"/>
+        <path d="M38,30 C48,22 58,32 50,42 C42,48 32,40 38,30 Z" fill="#EBF1EE"/>
+        <path d="M55,55 C65,48 76,56 70,68 C62,75 50,68 55,55 Z" fill="#EBF1EE"/>
+      </svg>
+
+      <span class="wedding-tag">Nuestra Boda</span>
+      <h1 class="names-title">Rubén<span class="names-ampersand">&</span>Laura Sofía</h1>
+      <p class="event-main-date">
+        Domingo · 31 de Enero de 2027
+      </p>
+      <p class="event-main-sub">
+        Marinilla, Antioquia · Spa Holístico by Laura Sofía
+      </p>
+
+      <!-- Foto de los novios en marco ovalado -->
+      <div class="photo-wrapper">
+        <div class="photo-frame-border"></div>
+        <div class="photo-frame-inner">
+          <img 
+            src="/assets/aistudio/IMG_5874_e0b3bdd4.JPEG" 
+            alt="Rubén y Laura Sofía - Novios" 
+            loading="eager"
+            onerror="this.onerror=null; this.src='/wedding-couple.jpg';" 
+          />
+        </div>
+      </div>
+
+      <div class="floral-divider">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <p class="quote-box">
+        "Con la bendición de la vida y el amor que nos une, te invitamos a celebrar nuestra ceremonia holística y compartir este momento sagrado e inolvidable con nosotros."
+      </p>
+    </header>
+
+    <!-- ==========================================================
+         AVISO ESPECIAL: PUNTUALIDAD
+         ========================================================== -->
+    <div class="punctuality-card">
+      <div class="punctuality-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      </div>
+      <div>
+        <h4 class="punctuality-title">Nota Especial de Puntualidad</h4>
+        <p class="punctuality-text">
+          Les pedimos mucha puntualidad para el inicio de la ceremonia (<strong>llegada a las 2:30 p. m.</strong>), ya que es la parte más importante donde valoraríamos mucho su presencia.
+        </p>
+      </div>
+    </div>
+
+    <!-- ==========================================================
+         SECCIÓN: CUENTA REGRESIVA
+         ========================================================== -->
+    <section class="countdown-section">
+      <span class="section-eyebrow">Cada Segundo Cuenta</span>
+      <h2 class="section-heading">Faltan Solo...</h2>
+
+      <div class="countdown-grid">
+        <div class="countdown-item">
+          <span class="countdown-number" id="countDays">00</span>
+          <span class="countdown-label">Días</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="countHours">00</span>
+          <span class="countdown-label">Horas</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="countMins">00</span>
+          <span class="countdown-label">Min</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="countSecs">00</span>
+          <span class="countdown-label">Seg</span>
+        </div>
+      </div>
+
+      <!-- Botón Google Calendar -->
+      <a id="calendarLink" class="calendar-btn" href="#" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Agendar en Google Calendar</span>
+      </a>
+    </section>
+
+    <!-- ==========================================================
+         SECCIÓN: LUGAR Y DETALLES DEL EVENTO
+         ========================================================== -->
+    <section class="details-section">
+      <span class="section-eyebrow">Dónde & Cuándo</span>
+      <h2 class="section-heading">Ceremonia & Recepción</h2>
+
+      <div class="venue-card-single">
+        <div class="venue-badge-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z"></path>
+          </svg>
+          <span>Lugar Único de Celebración</span>
+        </div>
+
+        <div class="venue-icon-badge">
+          <!-- Icono Flores / Naturaleza / Spa Holístico -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C8 6 6 9 6 13a6 6 0 0 0 12 0c0-4-2-7-6-11z"></path>
+            <path d="M12 12c-2 2-3 4-3 6a3 3 0 0 0 6 0c0-2-1-4-3-6z"></path>
+          </svg>
+        </div>
+
+        <h3 class="venue-title">Spa Holístico by Laura Sofía</h3>
+        
+        <div class="venue-times-box">
+          <div class="venue-time-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <div>Llegada: <strong>2:30 p. m.</strong></div>
+          </div>
+          <div class="venue-time-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v4M10 4h4M4 10h16M6 10v12h12V10M10 22v-6h4v6M12 10l-6-4h12l-6 4z"></path>
+            </svg>
+            <div>Ceremonia: <strong>3:00 p. m.</strong></div>
+          </div>
+        </div>
+
+        <p class="venue-address">Marinilla, Antioquia</p>
+        <p class="venue-subaddress">Vereda El Chagualo, Finca #6</p>
+
+        <div class="venue-buttons">
+          <a id="venueMapBtn" class="btn-map" href="https://www.google.com/maps/search/Spa%20Hol%C3%ADstico%20By%20Laura%20Sof%C3%ADa/@6.15953309,-75.32086496,17z?hl=es" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Ver Ubicación en Google Maps</span>
+          </a>
+
+          <button class="btn-copy-address" onclick="copiarAlPortapapeles('Spa Holístico By Laura Sofía, Marinilla, Antioquia, Vereda El Chagualo, Finca #6', 'Dirección copiada')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copiar Dirección Completa</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECCIÓN: CÓDIGO DE VESTIMENTA (DRESS CODE)
+         ========================================================== -->
+    <section class="dresscode-section">
+      <span class="section-eyebrow">Etiqueta</span>
+      <h2 class="section-heading">Código de Vestimenta</h2>
+
+      <div class="dresscode-box">
+        <span class="dresscode-badge">Dress Code</span>
+        <h3 class="dresscode-main">Formal Elegante (Campestre)</h3>
+        
+        <p class="dresscode-text">
+          Te invitamos a lucir un atuendo formal cómodo para un entorno campestre al aire libre.
+        </p>
+
+        <!-- Reserva de color -->
+        <div class="reservation-banner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+          </svg>
+          <span>Nos reservamos el color <strong>blanco</strong> y <strong>azul</strong> para los novios.</span>
+        </div>
+
+        <!-- Sugerencia de abrigo -->
+        <div class="jacket-banner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+          </svg>
+          <span><strong>Sugerencia:</strong> Llevar abrigo para la tarde y noche en Marinilla.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECCIÓN: ITINERARIO
+         ========================================================== -->
+    <section class="itinerary-section">
+      <span class="section-eyebrow">Programa</span>
+      <h2 class="section-heading">Itinerario del Día</h2>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-time">2:30 P. M.</span>
+            <h4 class="timeline-title">Llegada y Bienvenida</h4>
+            <p class="timeline-desc">Recepción de los invitados en el Spa Holístico</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-time">3:00 P. M.</span>
+            <h4 class="timeline-title">Inicio de la Ceremonia Simbólica</h4>
+            <p class="timeline-desc">Ceremonia holística y unión espiritual</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 22h8M12 15v7M5 3h14l-2 7a5 5 0 0 1-5 5 5 5 0 0 1-5-5L5 3z"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-time">4:30 P. M.</span>
+            <h4 class="timeline-title">Brindis y Celebración</h4>
+            <p class="timeline-desc">Celebramos juntos el inicio de esta nueva etapa</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-time">5:00 P. M.</span>
+            <h4 class="timeline-title">Fotografías y Actividades</h4>
+            <p class="timeline-desc">Momentos especiales y recuerdos con invitados</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+              <line x1="6" y1="1" x2="6" y2="4"></line>
+              <line x1="10" y1="1" x2="10" y2="4"></line>
+              <line x1="14" y1="1" x2="14" y2="4"></line>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-time">6:00 P. M.</span>
+            <h4 class="timeline-title">Comida</h4>
+            <p class="timeline-desc">Compartiremos un delicioso banquete campestre</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-time">7:00 P. M.</span>
+            <h4 class="timeline-title">Presentación Musical</h4>
+            <p class="timeline-desc">Música en vivo para acompañar la velada</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-time">8:00 P. M.</span>
+            <h4 class="timeline-title">Torta y Apertura del Baile</h4>
+            <p class="timeline-desc">Vals de novios y dulce celebración</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-time">9:00 P. M.</span>
+            <h4 class="timeline-title">Despedida</h4>
+            <p class="timeline-desc">Agradecimiento y cierre de una noche mágica</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECCIÓN: REGALOS (LLUVIA DE SOBRES / NEQUI)
+         ========================================================== -->
+    <section class="gifts-section">
+      <span class="section-eyebrow">Muestra de Afecto</span>
+      <h2 class="section-heading">Mesa de Regalos</h2>
+      <p style="font-size: 0.9rem; color: var(--text-muted); max-width: 420px; margin: 0 auto; line-height: 1.5;">
+        El mayor regalo para nosotros es contar con tu presencia. Si deseas hacernos un detalle, contamos con modalidad <strong>Lluvia de Sobres</strong> o transferencia a través de <strong>Nequi</strong>:
+      </p>
+
+      <div class="nequi-card">
+        <div class="nequi-header">
+          <span class="nequi-tag-badge">NEQUI</span>
+          <span style="font-size: 0.85rem; font-weight: 600; color: var(--eucalyptus-dark);">Transferencia Digital</span>
+        </div>
+
+        <div class="nequi-row">
+          <span class="nequi-label">Número Nequi:</span>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="nequi-value" id="nequiNumber">3007402243</span>
+            <button class="copy-btn" onclick="copiarAlPortapapeles('3007402243', 'Número Nequi copiado')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copiar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nequi-row">
+          <span class="nequi-label">Titular:</span>
+          <span style="font-weight: 600; color: var(--eucalyptus-dark);">Rubén & Laura Sofía</span>
+        </div>
+
+        <div class="nequi-row">
+          <span class="nequi-label">Modalidad presencial:</span>
+          <span style="font-weight: 600; color: var(--eucalyptus-dark);">Buzón Lluvia de Sobres</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECCIÓN: CONFIRMACIÓN RSVP (WHATSAPP)
+         ========================================================== -->
+    <section class="rsvp-section" id="rsvp">
+      <span class="section-eyebrow">Confirmación</span>
+      <h2 class="section-heading">Confirma tu Asistencia</h2>
+      
+      <div class="rsvp-deadline-pill">
+        Fecha máxima de confirmación: <strong>5 de Enero de 2027</strong>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--text-muted); max-width: 400px; margin: 0 auto; line-height: 1.5;">
+        Agradecemos confirmar con anticipación para recibirlos y preparar este día con todo el cariño.
+      </p>
+
+      <form class="rsvp-form" id="rsvpForm" onsubmit="enviarConfirmacionWhatsApp(event)">
+        <div class="form-group">
+          <label class="form-label" for="guestName">Nombre y Apellido(s) *</label>
+          <input 
+            type="text" 
+            id="guestName" 
+            class="form-input" 
+            placeholder="Ej: Carolina Gómez" 
+            required 
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">¿Podrás acompañarnos? *</label>
+          <div class="attendance-options">
+            <button 
+              type="button" 
+              class="attendance-btn active" 
+              id="btnAttendingYes" 
+              onclick="setAsistencia(true)"
+            >
+              <span>¡Sí, asistiré! 🎉</span>
+              <small style="font-size: 0.7rem; font-weight: 400;">Con mucha ilusión</small>
+            </button>
+            <button 
+              type="button" 
+              class="attendance-btn" 
+              id="btnAttendingNo" 
+              onclick="setAsistencia(false)"
+            >
+              <span>No podré asistir 🤍</span>
+              <small style="font-size: 0.7rem; font-weight: 400;">Los recordaré</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group" id="groupPasses">
+          <label class="form-label" for="guestPasses">Número de Pases Confirmados</label>
+          <select id="guestPasses" class="form-select">
+            <option value="1">1 Pase (Solo yo)</option>
+            <option value="2" selected>2 Pases (Con acompañante)</option>
+            <option value="3">3 Pases</option>
+            <option value="4">4 Pases (Familia)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="groupDiet">
+          <label class="form-label" for="guestDiet">Preferencia de Menú / Alergias</label>
+          <select id="guestDiet" class="form-select">
+            <option value="Menú Tradicional">Menú Tradicional</option>
+            <option value="Opción Vegetariana">Opción Vegetariana</option>
+            <option value="Opción Vegana">Opción Vegana</option>
+            <option value="Opción Celíaca (Sin gluten)">Opción Celíaca (Sin gluten)</option>
+            <option value="Alergias específicas">Otra / Alergia específica</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="guestMessage">Mensaje para Rubén & Laura Sofía (Opcional)</label>
+          <textarea 
+            id="guestMessage" 
+            class="form-textarea" 
+            rows="3" 
+            placeholder="Escribe tus buenos deseos o notas especiales..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-whatsapp" id="btnSubmitWhatsApp">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 2C6.495 2 2 6.495 2 12.031c0 1.968.568 3.805 1.564 5.372L2.09 22.09l4.821-1.44a10.01 10.01 0 0 0 5.12 1.381h.005c5.536 0 10.03-4.495 10.03-10.031 0-2.68-1.043-5.2-2.936-7.094A9.974 9.974 0 0 0 12.031 2zm5.836 14.184c-.244.686-1.417 1.31-1.956 1.393-.518.08-1.196.113-1.93-.122-.444-.142-1.018-.334-1.763-.656-3.13-1.353-5.163-4.521-5.32-4.729-.156-.208-1.272-1.693-1.272-3.23 0-1.536.808-2.294 1.095-2.607.288-.313.626-.391.834-.391.209 0 .418.002.6.011.196.009.457-.074.714.544.261.626.887 2.164.965 2.321.078.156.13.339.026.547-.104.208-.156.339-.313.521-.156.182-.328.406-.469.545-.156.156-.319.327-.137.64.182.313.809 1.334 1.734 2.158 1.19 1.06 2.193 1.388 2.505 1.544.313.156.496.13.678-.078.182-.208.782-.912.99-1.225.208-.313.418-.261.696-.156.278.104 1.764.832 2.068.984.304.152.508.226.583.352.074.126.074.73-.17 1.416z"/>
+          </svg>
+          <span>Confirmar por WhatsApp</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- ==========================================================
+         PIE DE PÁGINA (FOOTER)
+         ========================================================== -->
+    <footer class="footer-section">
+      <div class="floral-divider">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <h3 class="footer-names">Rubén & Laura Sofía</h3>
+      <p class="footer-thanks">¡Esperamos celebrar este día tan especial contigo en Marinilla!</p>
+
+      <button class="replay-btn" onclick="reiniciarSobre()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        <span>Volver a ver el sobre</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <!-- Notificación Toast -->
+  <div id="toastMessage" class="toast-msg">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">¡Copiado con éxito!</span>
+  </div>
+
+  <!-- ==========================================================
+       LÓGICA JAVASCRIPT AUTOCONTENIDA
+       ========================================================== */
+  -->
+  <script>
+    /* ==========================================================
+       VARIABLES CLAVE DE CONFIGURACIÓN - EDITA AQUÍ FÁCILMENTE
+       ========================================================== */
+    const NUMERO_WHATSAPP = "573007402243"; // Colombia: 57 + 3007402243 (sin '+' ni espacios)
+    const FECHA_BODA = "2027-01-31T15:00:00"; // 31 de Enero de 2027 a las 3:00 PM (15:00 hrs)
+    const NOMBRES_NOVIOS = "Rubén & Laura Sofía";
+    const LINK_GOOGLE_MAPS = "https://www.google.com/maps/search/Spa%20Hol%C3%ADstico%20By%20Laura%20Sof%C3%ADa/@6.15953309,-75.32086496,17z?hl=es";
+    /* ========================================================== */
+
+    // Estado global de la aplicación
+    let asistiraConfirmado = true;
+    let isMusicPlaying = false;
+    let audioContext = null;
+    let musicInterval = null;
+
+    // Elementos del DOM
+    const introScreen = document.getElementById('introScreen');
+    const envelopeTrigger = document.getElementById('envelopeTrigger');
+    const envelopeBox = document.getElementById('envelopeBox');
+    const tapHint = document.getElementById('tapHint');
+    const calendarLink = document.getElementById('calendarLink');
+    const venueMapBtn = document.getElementById('venueMapBtn');
+    const toastMessage = document.getElementById('toastMessage');
+    const toastText = document.getElementById('toastText');
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const musicIconOn = document.getElementById('musicIconOn');
+    const musicIconOff = document.getElementById('musicIconOff');
+
+    // 1. Sincronizar enlace dinámico de Google Maps con la constante
+    if (venueMapBtn) {
+      venueMapBtn.href = LINK_GOOGLE_MAPS;
+    }
+
+    // 2. Configurar botón de Google Calendar dinámico
+    function configurarEnlaceCalendario() {
+      if (!calendarLink) return;
+      // 31 de enero de 2027 a las 15:00 COT (UTC-5) -> 20:00 UTC
+      // Duración hasta las 21:30 COT (02:30 UTC del 1 de febrero)
+      const startIso = "20270131T200000Z";
+      const endIso = "20270201T023000Z";
+
+      const title = encodeURIComponent(`Boda ${NOMBRES_NOVIOS}`);
+      const details = encodeURIComponent(`Ceremonia holística y recepción de la boda de ${NOMBRES_NOVIOS}. Llegada: 2:30 p.m., Ceremonia: 3:00 p.m. Ubicación: Spa Holístico by Laura Sofía, Marinilla, Antioquia.`);
+      const location = encodeURIComponent("Spa Holístico By Laura Sofía, Marinilla, Antioquia, Vereda El Chagualo, Finca #6");
+
+      calendarLink.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startIso}/${endIso}&details=${details}&location=${location}`;
+    }
+
+    // 3. Animación de apertura del sobre interactivo
+    function abrirSobre() {
+      if (envelopeBox.classList.contains('is-open')) return;
+
+      iniciarMusicaSuave();
+      envelopeBox.classList.add('is-open');
+      tapHint.style.opacity = '0';
+
+      setTimeout(() => {
+        introScreen.classList.add('opened-hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 1600);
+    }
+
+    function reiniciarSobre() {
+      envelopeBox.classList.remove('is-open');
+      introScreen.classList.remove('opened-hidden');
+      tapHint.style.opacity = '1';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (envelopeTrigger) {
+      envelopeTrigger.addEventListener('click', abrirSobre);
+    }
+    if (tapHint) {
+      tapHint.addEventListener('click', abrirSobre);
+    }
+
+    // 4. Contador regresivo dinámico
+    function actualizarCuentaRegresiva() {
+      const fechaObjetivo = new Date(FECHA_BODA).getTime();
+      const ahora = new Date().getTime();
+      const diferencia = fechaObjetivo - ahora;
+
+      const elDays = document.getElementById('countDays');
+      const elHours = document.getElementById('countHours');
+      const elMins = document.getElementById('countMins');
+      const elSecs = document.getElementById('countSecs');
+
+      if (!elDays || !elHours || !elMins || !elSecs) return;
+
+      if (diferencia <= 0) {
+        elDays.innerText = '00';
+        elHours.innerText = '00';
+        elMins.innerText = '00';
+        elSecs.innerText = '00';
+        return;
+      }
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+      elDays.innerText = String(dias).padStart(2, '0');
+      elHours.innerText = String(horas).padStart(2, '0');
+      elMins.innerText = String(minutos).padStart(2, '0');
+      elSecs.innerText = String(segundos).padStart(2, '0');
+    }
+
+    setInterval(actualizarCuentaRegresiva, 1000);
+    actualizarCuentaRegresiva();
+    configurarEnlaceCalendario();
+
+    // 5. Selector de Asistencia (Sí / No)
+    function setAsistencia(asiste) {
+      asistiraConfirmado = asiste;
+      const btnYes = document.getElementById('btnAttendingYes');
+      const btnNo = document.getElementById('btnAttendingNo');
+      const groupPasses = document.getElementById('groupPasses');
+      const groupDiet = document.getElementById('groupDiet');
+
+      if (asiste) {
+        btnYes.classList.add('active');
+        btnNo.classList.remove('active');
+        if (groupPasses) groupPasses.style.display = 'block';
+        if (groupDiet) groupDiet.style.display = 'block';
+      } else {
+        btnYes.classList.remove('active');
+        btnNo.classList.add('active');
+        if (groupPasses) groupPasses.style.display = 'none';
+        if (groupDiet) groupDiet.style.display = 'none';
+      }
+    }
+
+    // 6. Confirmación de asistencia por WhatsApp
+    function enviarConfirmacionWhatsApp(e) {
+      e.preventDefault();
+      const guestNameInput = document.getElementById('guestName');
+      const guestName = guestNameInput ? guestNameInput.value.trim() : '';
+
+      if (!guestName) {
+        mostrarToast('Por favor escribe tu nombre');
+        if (guestNameInput) guestNameInput.focus();
+        return;
+      }
+
+      let mensaje = '';
+      if (asistiraConfirmado) {
+        const passes = document.getElementById('guestPasses').value;
+        const diet = document.getElementById('guestDiet').value;
+        const notes = document.getElementById('guestMessage').value.trim();
+
+        mensaje = `💍 *¡Confirmación de Asistencia - Boda ${NOMBRES_NOVIOS}!* ✨\n\n` +
+                  `👤 *Nombre:* ${guestName}\n` +
+                  `💌 *Estado:* ¡Sí, confirmo con alegría! 🎉\n` +
+                  `👥 *Pases:* ${passes} ${passes === '1' ? 'persona' : 'personas'}\n` +
+                  `🍽️ *Menú:* ${diet}\n` +
+                  (notes ? `✍️ *Mensaje:* ${notes}\n\n` : '\n') +
+                  `🌿 *¡Nos vemos el domingo 31 de enero en Marinilla!* 🥂`;
+      } else {
+        const notes = document.getElementById('guestMessage').value.trim();
+        mensaje = `💍 *Boda ${NOMBRES_NOVIOS}*\n\n` +
+                  `👤 *Nombre:* ${guestName}\n` +
+                  `💌 *Estado:* Lamentablemente no podré asistir 🤍\n` +
+                  (notes ? `✍️ *Mensaje:* ${notes}\n\n` : '\n') +
+                  `¡Les deseo de todo corazón el mayor de los éxitos y bendiciones en su matrimonio! ✨`;
+      }
+
+      const mensajeCodificado = encodeURIComponent(mensaje);
+      const urlWhatsApp = `https://wa.me/${NUMERO_WHATSAPP}?text=${mensajeCodificado}`;
+
+      mostrarToast('Abriendo WhatsApp...');
+
+      setTimeout(() => {
+        window.location.href = urlWhatsApp;
+      }, 500);
+    }
+
+    // 7. Utilidad para copiar al portapapeles
+    function copiarAlPortapapeles(texto, mensajeExito) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(() => {
+          mostrarToast(mensajeExito || '¡Copiado con éxito!');
+        }).catch(() => {
+          fallbackCopiar(texto, mensajeExito);
+        });
+      } else {
+        fallbackCopiar(texto, mensajeExito);
+      }
+    }
+
+    function fallbackCopiar(texto, mensajeExito) {
+      const tempInput = document.createElement('input');
+      tempInput.value = texto;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        mostrarToast(mensajeExito || '¡Copiado con éxito!');
+      } catch (err) {
+        mostrarToast('Error al copiar');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function mostrarToast(mensaje) {
+      if (!toastMessage || !toastText) return;
+      toastText.innerText = mensaje;
+      toastMessage.classList.add('show');
+      setTimeout(() => {
+        toastMessage.classList.remove('show');
+      }, 3000);
+    }
+
+    // 8. Sintetizador Web Audio API para música romántica suave
+    function iniciarMusicaSuave() {
+      if (isMusicPlaying) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        if (!audioContext) {
+          audioContext = new AudioContextClass();
+        }
+        if (audioContext.state === 'suspended') {
+          audioContext.resume();
+        }
+
+        isMusicPlaying = true;
+        actualizarBotonMusica();
+
+        const notas = [
+          261.63, 329.63, 392.00, 523.25,
+          349.23, 440.00, 523.25, 659.25,
+          392.00, 493.88, 587.33, 783.99,
+          440.00, 523.25, 659.25, 880.00
+        ];
+
+        let indexNota = 0;
+        tocarNota(notas[0]);
+
+        musicInterval = setInterval(() => {
+          if (!isMusicPlaying) return;
+          indexNota = (indexNota + 1) % notas.length;
+          tocarNota(notas[indexNota]);
+        }, 900);
+
+      } catch (e) {
+        console.warn('Audio no soportado o bloqueado por el navegador');
+      }
+    }
+
+    function tocarNota(freq) {
+      if (!audioContext || audioContext.state !== 'running') return;
+      try {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioContext.currentTime);
+
+        gain.gain.setValueAtTime(0.001, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, audioContext.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 1.4);
+
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+
+        osc.start();
+        osc.stop(audioContext.currentTime + 1.5);
+      } catch (err) {}
+    }
+
+    function detenerMusica() {
+      isMusicPlaying = false;
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+      actualizarBotonMusica();
+    }
+
+    function toggleMusica() {
+      if (isMusicPlaying) {
+        detenerMusica();
+      } else {
+        iniciarMusicaSuave();
+      }
+    }
+
+    function actualizarBotonMusica() {
+      if (!musicToggleBtn) return;
+      if (isMusicPlaying) {
+        musicToggleBtn.classList.add('playing');
+        if (musicIconOn) musicIconOn.style.display = 'block';
+        if (musicIconOff) musicIconOff.style.display = 'none';
+      } else {
+        musicToggleBtn.classList.remove('playing');
+        if (musicIconOn) musicIconOn.style.display = 'none';
+        if (musicIconOff) musicIconOff.style.display = 'block';
+      }
+    }
+
+    if (musicToggleBtn) {
+      musicToggleBtn.addEventListener('click', toggleMusica);
+    }
+  </script>
+</body>
+</html>
