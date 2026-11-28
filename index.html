@@ -21,27 +21,29 @@
        VARIABLES DE COLOR Y TIPOGRAFÍA
        ========================================================== */
     :root {
-      --bg-cream: #FBF9F5;
+      --bg-cream: #F3F8FC;
       --bg-card: #FFFFFF;
-      --bg-envelope: #F4EFEA;
-      --bg-envelope-dark: #E8DFD6;
-      --eucalyptus-dark: #233D31;
-      --eucalyptus: #2D5242;
-      --eucalyptus-light: #527565;
-      --sage: #8EA89D;
-      --sage-soft: #EBF1EE;
-      --gold: #C5A059;
-      --gold-light: #E5CCA0;
-      --gold-dark: #9A7737;
-      --gold-gradient: linear-gradient(135deg, #DFBE82 0%, #C5A059 50%, #A8823B 100%);
+      --bg-envelope: #E4EFF8;
+      --bg-envelope-dark: #D3E4F2;
+      --eucalyptus-dark: #1E3A52;
+      --eucalyptus: #35678E;
+      --eucalyptus-light: #5C8FB5;
+      --sage: #8BB8D8;
+      --sage-soft: #E5F1FA;
+      --sky-tint: #EDF5FC;
+      --sky-mist: #DCEBF7;
+      --gold: #6FA3CA;
+      --gold-light: #B8D6EC;
+      --gold-dark: #3B6D94;
+      --gold-gradient: linear-gradient(135deg, #A3CBE6 0%, #6FA3CA 50%, #487CA4 100%);
       --nequi-purple: #20002A;
       --nequi-pink: #DA0081;
-      --wax-gradient: radial-gradient(circle at 35% 35%, #DAB268 0%, #B88939 55%, #8C621E 100%);
-      --text-main: #242E28;
-      --text-muted: #66756D;
-      --border-soft: rgba(197, 160, 89, 0.25);
-      --shadow-soft: 0 10px 30px -10px rgba(35, 61, 49, 0.08);
-      --shadow-envelope: 0 25px 50px -12px rgba(35, 61, 49, 0.25);
+      --wax-gradient: radial-gradient(circle at 35% 35%, #CFE5F6 0%, #8BB8D8 55%, #5687AC 100%);
+      --text-main: #1F3242;
+      --text-muted: #587287;
+      --border-soft: rgba(111, 163, 202, 0.32);
+      --shadow-soft: 0 10px 30px -10px rgba(30, 58, 82, 0.10);
+      --shadow-envelope: 0 25px 50px -12px rgba(45, 92, 130, 0.25);
       --font-display: 'Cormorant Garamond', Georgia, serif;
       --font-script: 'Great Vibes', cursive;
       --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -65,8 +67,8 @@
       min-height: 100vh;
       background-color: var(--bg-cream);
       background-image: 
-        radial-gradient(circle at 10% 20%, rgba(142, 168, 157, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(197, 160, 89, 0.08) 0%, transparent 40%);
+        radial-gradient(circle at 12% 18%, rgba(139, 184, 216, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(163, 203, 230, 0.20) 0%, transparent 45%);
       overflow-x: hidden;
       display: flex;
       flex-direction: column;
@@ -82,9 +84,9 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background-image: radial-gradient(#d3c8b8 0.75px, transparent 0.75px);
+      background-image: radial-gradient(#a8c6de 0.8px, transparent 0.8px);
       background-size: 24px 24px;
-      opacity: 0.25;
+      opacity: 0.3;
       pointer-events: none;
       z-index: 0;
     }
@@ -120,8 +122,20 @@
       animation: musicPulse 2s infinite ease-in-out;
     }
     @keyframes musicPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
-      50% { box-shadow: 0 0 0 8px rgba(197, 160, 89, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(111, 163, 202, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(111, 163, 202, 0); }
+    }
+
+    /* Reproductor oculto para audio de YouTube */
+    .yt-audio-container {
+      position: fixed;
+      bottom: -240px;
+      left: -240px;
+      width: 200px;
+      height: 200px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
     }
 
     /* ==========================================================
@@ -193,10 +207,10 @@
     .envelope-back {
       position: absolute;
       inset: 0;
-      background: #ECE5DC;
+      background: #D4E5F3;
       border-radius: 12px;
       box-shadow: var(--shadow-envelope);
-      border: 1px solid rgba(197, 160, 89, 0.3);
+      border: 1px solid rgba(111, 163, 202, 0.35);
       z-index: 1;
     }
 
@@ -210,7 +224,7 @@
       background: #FFFFFF;
       border-radius: 8px;
       border: 1px solid var(--border-soft);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 6px 18px rgba(30, 58, 82, 0.08);
       z-index: 2;
       display: flex;
       flex-direction: column;
@@ -220,7 +234,7 @@
       text-align: center;
       transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s;
       transform: translateY(0);
-      background-image: radial-gradient(circle at center, #FFFFFF 0%, #FCFAF7 100%);
+      background-image: radial-gradient(circle at center, #FFFFFF 0%, #F4F9FD 100%);
     }
 
     .letter-monogram {
@@ -228,6 +242,7 @@
       height: 44px;
       border-radius: 50%;
       border: 1px solid var(--gold);
+      background: var(--sky-tint);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -252,7 +267,7 @@
     }
     .letter-sub {
       font-size: 0.7rem;
-      color: #7F8C85;
+      color: var(--text-muted);
       margin-top: 6px;
       font-style: italic;
     }
@@ -263,7 +278,7 @@
       inset: 0;
       z-index: 3;
       clip-path: polygon(0 0, 0 100%, 50% 50%);
-      background: #F5EFE7;
+      background: #E4F0F9;
       border-radius: 12px 0 0 12px;
       pointer-events: none;
     }
@@ -272,7 +287,7 @@
       inset: 0;
       z-index: 3;
       clip-path: polygon(100% 0, 100% 100%, 50% 50%);
-      background: #EFE8DE;
+      background: #DCEAF6;
       border-radius: 0 12px 12px 0;
       pointer-events: none;
     }
@@ -281,9 +296,9 @@
       inset: 0;
       z-index: 4;
       clip-path: polygon(0 100%, 100% 100%, 50% 50%);
-      background: #F7F1E9;
+      background: #ECF4FB;
       border-radius: 0 0 12px 12px;
-      box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 -4px 10px rgba(30, 58, 82, 0.04);
       pointer-events: none;
     }
 
@@ -295,12 +310,12 @@
       right: 0;
       height: 140px;
       clip-path: polygon(0 0, 100% 0, 50% 100%);
-      background: linear-gradient(180deg, #EFE8DE 0%, #E3D9CC 100%);
+      background: linear-gradient(180deg, #E2EFF9 0%, #CFE2F2 100%);
       transform-origin: top center;
       transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
       z-index: 5;
       border-radius: 12px 12px 0 0;
-      box-shadow: 0 6px 15px rgba(35, 61, 49, 0.12);
+      box-shadow: 0 6px 15px rgba(30, 58, 82, 0.14);
     }
 
     /* Sello de Lacre */
@@ -313,7 +328,7 @@
       height: 58px;
       border-radius: 50%;
       background: var(--wax-gradient);
-      box-shadow: 0 6px 14px rgba(138, 98, 30, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.4), inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 6px 14px rgba(59, 109, 148, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.6), inset 0 -2px 4px rgba(30, 58, 82, 0.25);
       z-index: 6;
       display: flex;
       align-items: center;
@@ -327,19 +342,19 @@
       position: absolute;
       inset: 4px;
       border-radius: 50%;
-      border: 1px dashed rgba(255, 255, 255, 0.5);
+      border: 1px dashed rgba(255, 255, 255, 0.65);
     }
     .wax-seal-text {
       font-family: var(--font-display);
       font-size: 1.15rem;
       font-weight: 700;
-      color: #5A3F0E;
-      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+      color: #1A364E;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.65);
     }
 
     @keyframes pulseSeal {
       0%, 100% { transform: translate(-50%, -50%) scale(1); }
-      50% { transform: translate(-50%, -50%) scale(1.05); box-shadow: 0 8px 22px rgba(184, 137, 57, 0.6); }
+      50% { transform: translate(-50%, -50%) scale(1.05); box-shadow: 0 8px 22px rgba(86, 135, 172, 0.5); }
     }
 
     /* Estado de Sobre Abierto */
@@ -409,14 +424,14 @@
       padding: 48px 24px 28px;
       text-align: center;
       position: relative;
-      background: linear-gradient(180deg, #FAF7F2 0%, #FFFFFF 100%);
+      background: linear-gradient(180deg, #EBF4FB 0%, #FFFFFF 100%);
       overflow: hidden;
     }
     .botanical-corner {
       position: absolute;
       width: 90px;
       height: 90px;
-      opacity: 0.7;
+      opacity: 0.78;
       pointer-events: none;
     }
     .corner-tl { top: 0; left: 0; }
@@ -473,8 +488,8 @@
       position: absolute;
       inset: -8px;
       border-radius: 135px;
-      border: 1px solid var(--gold);
-      opacity: 0.6;
+      border: 1.5px solid var(--gold);
+      opacity: 0.75;
       pointer-events: none;
     }
     .photo-frame-inner {
@@ -483,9 +498,9 @@
       border-radius: 125px;
       overflow: hidden;
       border: 4px solid #FFFFFF;
-      box-shadow: 0 16px 36px rgba(35, 61, 49, 0.15);
+      box-shadow: 0 16px 36px rgba(30, 58, 82, 0.18);
       position: relative;
-      background: #ECE5DC;
+      background: #DCEBF7;
     }
     .photo-frame-inner img {
       width: 100%;
@@ -522,9 +537,70 @@
       font-style: italic;
       font-size: 1.15rem;
       color: var(--text-muted);
-      max-width: 390px;
+      max-width: 415px;
       margin: 8px auto 0;
-      line-height: 1.5;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .song-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 370px;
+      margin: 22px auto 0;
+      padding: 10px 14px;
+      background: var(--sky-tint);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      text-align: left;
+    }
+    .song-bar-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .song-bar-eyebrow {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+    .song-bar-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--eucalyptus-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .song-bar-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--eucalyptus);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .song-bar-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+    .song-bar-btn.playing {
+      background: var(--eucalyptus);
+      color: #FFFFFF;
+      border-color: var(--eucalyptus);
     }
 
     /* ==========================================================
@@ -532,15 +608,15 @@
        ========================================================== */
     .punctuality-card {
       margin: 0 20px 24px;
-      background: #FAF6ED;
-      border: 1px solid rgba(197, 160, 89, 0.45);
+      background: #EDF5FC;
+      border: 1px solid rgba(111, 163, 202, 0.45);
       border-radius: 14px;
       padding: 16px 18px;
       display: flex;
       align-items: flex-start;
       gap: 12px;
       text-align: left;
-      box-shadow: 0 4px 12px rgba(197, 160, 89, 0.08);
+      box-shadow: 0 4px 12px rgba(59, 109, 148, 0.08);
     }
     .punctuality-icon {
       color: var(--gold-dark);
@@ -558,7 +634,7 @@
     .punctuality-text {
       font-size: 0.86rem;
       line-height: 1.5;
-      color: #3C4B43;
+      color: #2B455C;
     }
 
     /* ==========================================================
@@ -566,7 +642,7 @@
        ========================================================== */
     .countdown-section {
       padding: 32px 20px;
-      background: #FAF7F2;
+      background: #EAF3FB;
       border-top: 1px solid var(--border-soft);
       border-bottom: 1px solid var(--border-soft);
       text-align: center;
@@ -597,10 +673,10 @@
     }
     .countdown-item {
       background: #FFFFFF;
-      border: 1px solid rgba(197, 160, 89, 0.3);
+      border: 1px solid rgba(111, 163, 202, 0.35);
       border-radius: 12px;
       padding: 12px 6px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 4px 12px rgba(30, 58, 82, 0.05);
     }
     .countdown-number {
       font-family: var(--font-display);
@@ -657,7 +733,7 @@
       background: #FFFFFF;
       border-radius: 18px;
       padding: 30px 22px;
-      border: 1px solid rgba(197, 160, 89, 0.3);
+      border: 1px solid rgba(111, 163, 202, 0.35);
       box-shadow: var(--shadow-soft);
       position: relative;
       margin-top: 20px;
@@ -669,7 +745,7 @@
       align-items: center;
       gap: 6px;
       padding: 5px 14px;
-      background: #EBF1EE;
+      background: #E5F1FA;
       color: var(--eucalyptus);
       border-radius: 20px;
       font-size: 0.75rem;
@@ -684,7 +760,7 @@
       height: 56px;
       margin: 0 auto 16px;
       border-radius: 50%;
-      background: #FAF7F2;
+      background: #EDF5FC;
       border: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
@@ -708,7 +784,7 @@
       flex-wrap: wrap;
       margin: 14px 0 16px;
       padding: 12px;
-      background: #FAF7F2;
+      background: #EDF5FC;
       border-radius: 12px;
     }
     .venue-time-item {
@@ -759,12 +835,12 @@
       font-weight: 600;
       text-decoration: none;
       transition: all 0.25s ease;
-      box-shadow: 0 4px 12px rgba(45, 82, 66, 0.2);
+      box-shadow: 0 4px 12px rgba(53, 103, 142, 0.25);
     }
     .btn-map:hover {
       background: var(--eucalyptus-dark);
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(45, 82, 66, 0.3);
+      box-shadow: 0 6px 18px rgba(30, 58, 82, 0.3);
     }
 
     .btn-copy-address {
@@ -791,7 +867,7 @@
        ========================================================== */
     .dresscode-section {
       padding: 36px 20px;
-      background: #FAF7F2;
+      background: #EAF3FB;
       border-top: 1px solid var(--border-soft);
       border-bottom: 1px solid var(--border-soft);
       text-align: center;
@@ -800,7 +876,7 @@
       background: #FFFFFF;
       border-radius: 16px;
       padding: 26px 20px;
-      border: 1px solid rgba(197, 160, 89, 0.2);
+      border: 1px solid rgba(111, 163, 202, 0.3);
       max-width: 440px;
       margin: 0 auto;
     }
@@ -808,7 +884,7 @@
       display: inline-block;
       padding: 6px 18px;
       border-radius: 20px;
-      background: #EBF1EE;
+      background: #E5F1FA;
       color: var(--eucalyptus);
       font-size: 0.82rem;
       font-weight: 700;
@@ -846,12 +922,12 @@
     }
 
     .jacket-banner {
-      background: #F0F4F8;
-      border: 1px solid #D1DFEC;
+      background: #E7F2FB;
+      border: 1px solid #BDD9EE;
       border-radius: 10px;
       padding: 12px;
       margin: 12px 0 6px;
-      color: #244B6E;
+      color: #1F496B;
       font-size: 0.82rem;
       font-weight: 500;
       display: flex;
@@ -937,7 +1013,7 @@
        ========================================================== */
     .gifts-section {
       padding: 36px 20px;
-      background: #FAF7F2;
+      background: #EAF3FB;
       border-top: 1px solid var(--border-soft);
       border-bottom: 1px solid var(--border-soft);
       text-align: center;
@@ -946,7 +1022,7 @@
       background: #FFFFFF;
       border-radius: 16px;
       padding: 24px;
-      border: 1px solid rgba(197, 160, 89, 0.25);
+      border: 1px solid rgba(111, 163, 202, 0.32);
       max-width: 440px;
       margin: 18px auto 0;
       text-align: left;
@@ -958,7 +1034,7 @@
       gap: 10px;
       margin-bottom: 16px;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+      border-bottom: 1px solid rgba(111, 163, 202, 0.25);
     }
     .nequi-tag-badge {
       background: var(--nequi-purple);
@@ -974,7 +1050,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 10px 0;
-      border-bottom: 1px dashed rgba(197, 160, 89, 0.2);
+      border-bottom: 1px dashed rgba(111, 163, 202, 0.25);
       font-size: 0.88rem;
     }
     .nequi-row:last-child {
@@ -990,7 +1066,7 @@
       letter-spacing: 0.04em;
     }
     .copy-btn {
-      background: #EBF1EE;
+      background: #E5F1FA;
       color: var(--eucalyptus);
       border: none;
       padding: 6px 14px;
@@ -1019,7 +1095,7 @@
       display: inline-block;
       padding: 6px 16px;
       border-radius: 20px;
-      background: #FAF2E3;
+      background: #E5F1FA;
       border: 1px solid var(--border-soft);
       color: var(--gold-dark);
       font-size: 0.8rem;
@@ -1030,8 +1106,8 @@
       background: #FFFFFF;
       border-radius: 20px;
       padding: 30px 22px;
-      border: 1px solid rgba(197, 160, 89, 0.3);
-      box-shadow: 0 10px 30px rgba(35, 61, 49, 0.08);
+      border: 1px solid rgba(111, 163, 202, 0.35);
+      box-shadow: 0 10px 30px rgba(30, 58, 82, 0.08);
       max-width: 440px;
       margin: 20px auto 0;
       text-align: left;
@@ -1050,18 +1126,18 @@
     .form-input, .form-select, .form-textarea {
       width: 100%;
       padding: 12px 14px;
-      border: 1px solid rgba(197, 160, 89, 0.35);
+      border: 1px solid rgba(111, 163, 202, 0.4);
       border-radius: 10px;
       font-family: var(--font-body);
       font-size: 0.9rem;
       color: var(--text-main);
-      background: #FDFCFB;
+      background: #F8FBFE;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .form-input:focus, .form-select:focus, .form-textarea:focus {
       outline: none;
       border-color: var(--eucalyptus);
-      box-shadow: 0 0 0 3px rgba(45, 82, 66, 0.12);
+      box-shadow: 0 0 0 3px rgba(53, 103, 142, 0.14);
       background: #FFFFFF;
     }
 
@@ -1073,9 +1149,9 @@
     }
     .attendance-btn {
       padding: 12px 8px;
-      border: 1px solid rgba(197, 160, 89, 0.35);
+      border: 1px solid rgba(111, 163, 202, 0.4);
       border-radius: 10px;
-      background: #FDFCFB;
+      background: #F8FBFE;
       cursor: pointer;
       text-align: center;
       transition: all 0.2s;
@@ -1089,9 +1165,9 @@
     }
     .attendance-btn.active {
       border-color: var(--eucalyptus);
-      background: #EBF1EE;
+      background: #E5F1FA;
       color: var(--eucalyptus-dark);
-      box-shadow: 0 2px 8px rgba(45, 82, 66, 0.1);
+      box-shadow: 0 2px 8px rgba(53, 103, 142, 0.12);
     }
 
     .btn-whatsapp {
@@ -1129,7 +1205,7 @@
     .footer-section {
       text-align: center;
       padding: 40px 20px 20px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #EAF3FB 100%);
     }
     .footer-names {
       font-family: var(--font-display);
@@ -1198,18 +1274,22 @@
   <!-- ==========================================================
        CONTROL FLOTANTE DE MÚSICA
        ========================================================== -->
-  <button id="musicToggleBtn" class="music-btn" aria-label="Música de fondo" title="Música de fondo">
-    <svg id="musicIconOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <button id="musicToggleBtn" class="music-btn" aria-label="Reproducir o pausar música: Ahí Estabas Tú - Carín León" title="Ahí Estabas Tú - Carín León">
+    <svg id="musicIconOn" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="4" width="4" height="16"></rect>
+      <rect x="14" y="4" width="4" height="16"></rect>
+    </svg>
+    <svg id="musicIconOff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M9 18V5l12-2v13"></path>
       <circle cx="6" cy="18" r="3"></circle>
       <circle cx="18" cy="16" r="3"></circle>
     </svg>
-    <svg id="musicIconOff" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="1" y1="1" x2="23" y2="23"></line>
-      <path d="M9 9v9a3 3 0 1 1-3-3h3"></path>
-      <path d="M19 19a3 3 0 1 1-3-3h3V5L12 6.5"></path>
-    </svg>
   </button>
+
+  <!-- Contenedor oculto del reproductor YouTube -->
+  <div class="yt-audio-container" aria-hidden="true">
+    <div id="ytAudioPlayer"></div>
+  </div>
 
   <!-- ==========================================================
        PANTALLA INICIAL: SOBRE 3D INTERACTIVO
@@ -1263,17 +1343,17 @@
 
     <!-- ENCABEZADO BOTÁNICO -->
     <header class="botanical-header">
-      <svg class="botanical-corner corner-tl" viewBox="0 0 100 100" fill="none" stroke="#8EA89D" stroke-width="1.5">
+      <svg class="botanical-corner corner-tl" viewBox="0 0 100 100" fill="none" stroke="#7FA8C9" stroke-width="1.5">
         <path d="M5,5 Q40,10 50,50 Q60,90 95,95" stroke-linecap="round"/>
-        <path d="M20,15 C25,5 40,8 35,22 C30,30 18,22 20,15 Z" fill="#EBF1EE"/>
-        <path d="M38,30 C48,22 58,32 50,42 C42,48 32,40 38,30 Z" fill="#EBF1EE"/>
-        <path d="M55,55 C65,48 76,56 70,68 C62,75 50,68 55,55 Z" fill="#EBF1EE"/>
+        <path d="M20,15 C25,5 40,8 35,22 C30,30 18,22 20,15 Z" fill="#DCECF8"/>
+        <path d="M38,30 C48,22 58,32 50,42 C42,48 32,40 38,30 Z" fill="#DCECF8"/>
+        <path d="M55,55 C65,48 76,56 70,68 C62,75 50,68 55,55 Z" fill="#DCECF8"/>
       </svg>
-      <svg class="botanical-corner corner-tr" viewBox="0 0 100 100" fill="none" stroke="#8EA89D" stroke-width="1.5">
+      <svg class="botanical-corner corner-tr" viewBox="0 0 100 100" fill="none" stroke="#7FA8C9" stroke-width="1.5">
         <path d="M5,5 Q40,10 50,50 Q60,90 95,95" stroke-linecap="round"/>
-        <path d="M20,15 C25,5 40,8 35,22 C30,30 18,22 20,15 Z" fill="#EBF1EE"/>
-        <path d="M38,30 C48,22 58,32 50,42 C42,48 32,40 38,30 Z" fill="#EBF1EE"/>
-        <path d="M55,55 C65,48 76,56 70,68 C62,75 50,68 55,55 Z" fill="#EBF1EE"/>
+        <path d="M20,15 C25,5 40,8 35,22 C30,30 18,22 20,15 Z" fill="#DCECF8"/>
+        <path d="M38,30 C48,22 58,32 50,42 C42,48 32,40 38,30 Z" fill="#DCECF8"/>
+        <path d="M55,55 C65,48 76,56 70,68 C62,75 50,68 55,55 Z" fill="#DCECF8"/>
       </svg>
 
       <span class="wedding-tag">Nuestra Boda</span>
@@ -1304,9 +1384,27 @@
         </svg>
       </div>
 
-      <p class="quote-box">
-        "Con la bendición de la vida y el amor que nos une, te invitamos a celebrar nuestra ceremonia holística y compartir este momento sagrado e inolvidable con nosotros."
-      </p>
+      <div class="quote-box">
+        <p>Hay historias que se encuentran, corazones que se eligen y amores que deciden caminar juntos.</p>
+        <p>Nuestra historia nos ha traído hasta aquí, y hoy elegimos dar un paso más, abrazando la ilusión de compartir la vida, los sueños y todo lo que está por venir.</p>
+        <p>Queremos celebrar este nuevo comienzo rodeados de las personas que hacen parte de nuestra historia. Será muy especial contar contigo en este día tan importante para nosotros.</p>
+      </div>
+
+      <div class="song-bar">
+        <div class="song-bar-info">
+          <span class="song-bar-eyebrow">Nuestra Canción</span>
+          <div class="song-bar-title">Ahí Estabas Tú · Carín León</div>
+        </div>
+        <button type="button" id="inlineMusicBtn" class="song-bar-btn" aria-label="Reproducir o pausar canción Ahí Estabas Tú de Carín León">
+          <svg id="inlinePlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <svg id="inlinePauseIcon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <!-- ==========================================================
@@ -1688,17 +1786,6 @@
           </select>
         </div>
 
-        <div class="form-group" id="groupDiet">
-          <label class="form-label" for="guestDiet">Preferencia de Menú / Alergias</label>
-          <select id="guestDiet" class="form-select">
-            <option value="Menú Tradicional">Menú Tradicional</option>
-            <option value="Opción Vegetariana">Opción Vegetariana</option>
-            <option value="Opción Vegana">Opción Vegana</option>
-            <option value="Opción Celíaca (Sin gluten)">Opción Celíaca (Sin gluten)</option>
-            <option value="Alergias específicas">Otra / Alergia específica</option>
-          </select>
-        </div>
-
         <div class="form-group">
           <label class="form-label" for="guestMessage">Mensaje para Rubén & Laura Sofía (Opcional)</label>
           <textarea 
@@ -1762,13 +1849,15 @@
     const FECHA_BODA = "2027-01-31T15:00:00"; // 31 de Enero de 2027 a las 3:00 PM (15:00 hrs)
     const NOMBRES_NOVIOS = "Rubén & Laura Sofía";
     const LINK_GOOGLE_MAPS = "https://www.google.com/maps/search/Spa%20Hol%C3%ADstico%20By%20Laura%20Sof%C3%ADa/@6.15953309,-75.32086496,17z?hl=es";
+    const YOUTUBE_VIDEO_ID = "PxRP09ebl74"; // Carín León - Ahí Estabas Tú
     /* ========================================================== */
 
     // Estado global de la aplicación
     let asistiraConfirmado = true;
     let isMusicPlaying = false;
-    let audioContext = null;
-    let musicInterval = null;
+    let ytPlayer = null;
+    let ytPlayerReady = false;
+    let pendingPlay = false;
 
     // Elementos del DOM
     const introScreen = document.getElementById('introScreen');
@@ -1782,6 +1871,9 @@
     const musicToggleBtn = document.getElementById('musicToggleBtn');
     const musicIconOn = document.getElementById('musicIconOn');
     const musicIconOff = document.getElementById('musicIconOff');
+    const inlineMusicBtn = document.getElementById('inlineMusicBtn');
+    const inlinePlayIcon = document.getElementById('inlinePlayIcon');
+    const inlinePauseIcon = document.getElementById('inlinePauseIcon');
 
     // 1. Sincronizar enlace dinámico de Google Maps con la constante
     if (venueMapBtn) {
@@ -1807,7 +1899,7 @@
     function abrirSobre() {
       if (envelopeBox.classList.contains('is-open')) return;
 
-      iniciarMusicaSuave();
+      iniciarMusica();
       envelopeBox.classList.add('is-open');
       tapHint.style.opacity = '0';
 
@@ -1873,18 +1965,15 @@
       const btnYes = document.getElementById('btnAttendingYes');
       const btnNo = document.getElementById('btnAttendingNo');
       const groupPasses = document.getElementById('groupPasses');
-      const groupDiet = document.getElementById('groupDiet');
 
       if (asiste) {
         btnYes.classList.add('active');
         btnNo.classList.remove('active');
         if (groupPasses) groupPasses.style.display = 'block';
-        if (groupDiet) groupDiet.style.display = 'block';
       } else {
         btnYes.classList.remove('active');
         btnNo.classList.add('active');
         if (groupPasses) groupPasses.style.display = 'none';
-        if (groupDiet) groupDiet.style.display = 'none';
       }
     }
 
@@ -1903,14 +1992,12 @@
       let mensaje = '';
       if (asistiraConfirmado) {
         const passes = document.getElementById('guestPasses').value;
-        const diet = document.getElementById('guestDiet').value;
         const notes = document.getElementById('guestMessage').value.trim();
 
         mensaje = `💍 *¡Confirmación de Asistencia - Boda ${NOMBRES_NOVIOS}!* ✨\n\n` +
                   `👤 *Nombre:* ${guestName}\n` +
                   `💌 *Estado:* ¡Sí, confirmo con alegría! 🎉\n` +
                   `👥 *Pases:* ${passes} ${passes === '1' ? 'persona' : 'personas'}\n` +
-                  `🍽️ *Menú:* ${diet}\n` +
                   (notes ? `✍️ *Mensaje:* ${notes}\n\n` : '\n') +
                   `🌿 *¡Nos vemos el domingo 31 de enero en Marinilla!* 🥂`;
       } else {
@@ -1968,71 +2055,90 @@
       }, 3000);
     }
 
-    // 8. Sintetizador Web Audio API para música romántica suave
-    function iniciarMusicaSuave() {
-      if (isMusicPlaying) return;
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-
-        if (!audioContext) {
-          audioContext = new AudioContextClass();
-        }
-        if (audioContext.state === 'suspended') {
-          audioContext.resume();
-        }
-
-        isMusicPlaying = true;
-        actualizarBotonMusica();
-
-        const notas = [
-          261.63, 329.63, 392.00, 523.25,
-          349.23, 440.00, 523.25, 659.25,
-          392.00, 493.88, 587.33, 783.99,
-          440.00, 523.25, 659.25, 880.00
-        ];
-
-        let indexNota = 0;
-        tocarNota(notas[0]);
-
-        musicInterval = setInterval(() => {
-          if (!isMusicPlaying) return;
-          indexNota = (indexNota + 1) % notas.length;
-          tocarNota(notas[indexNota]);
-        }, 900);
-
-      } catch (e) {
-        console.warn('Audio no soportado o bloqueado por el navegador');
+    // 8. Reproductor de música con YouTube IFrame API ("Ahí Estabas Tú" - Carín León)
+    function cargarYouTubeAPI() {
+      if (window.YT && window.YT.Player) {
+        window.onYouTubeIframeAPIReady();
+        return;
       }
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      const firstScriptTag = document.getElementsByTagName('script')[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
     }
 
-    function tocarNota(freq) {
-      if (!audioContext || audioContext.state !== 'running') return;
+    window.onYouTubeIframeAPIReady = function () {
+      const playerConfig = {
+        height: '200',
+        width: '200',
+        videoId: YOUTUBE_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: YOUTUBE_VIDEO_ID,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: function () {
+            ytPlayerReady = true;
+            if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+              ytPlayer.setVolume(80);
+            }
+            if (pendingPlay) {
+              pendingPlay = false;
+              iniciarMusica();
+            }
+          },
+          onStateChange: function (event) {
+            if (event.data === window.YT.PlayerState.PLAYING) {
+              isMusicPlaying = true;
+              actualizarBotonMusica();
+            } else if (
+              event.data === window.YT.PlayerState.PAUSED ||
+              event.data === window.YT.PlayerState.ENDED
+            ) {
+              if (event.data === window.YT.PlayerState.ENDED && ytPlayer) {
+                ytPlayer.playVideo();
+                return;
+              }
+              isMusicPlaying = false;
+              actualizarBotonMusica();
+            }
+          }
+        }
+      };
+
+      if (window.location && /^https?:/.test(window.location.protocol)) {
+        playerConfig.playerVars.origin = window.location.origin;
+      }
+
+      ytPlayer = new window.YT.Player('ytAudioPlayer', playerConfig);
+    };
+
+    function iniciarMusica() {
+      if (!ytPlayerReady || !ytPlayer) {
+        pendingPlay = true;
+        return;
+      }
       try {
-        const osc = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioContext.currentTime);
-
-        gain.gain.setValueAtTime(0.001, audioContext.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.06, audioContext.currentTime + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 1.4);
-
-        osc.connect(gain);
-        gain.connect(audioContext.destination);
-
-        osc.start();
-        osc.stop(audioContext.currentTime + 1.5);
-      } catch (err) {}
+        ytPlayer.playVideo();
+        isMusicPlaying = true;
+        actualizarBotonMusica();
+      } catch (e) {
+        console.warn('No se pudo iniciar la reproducción automática');
+      }
     }
 
     function detenerMusica() {
-      isMusicPlaying = false;
-      if (musicInterval) {
-        clearInterval(musicInterval);
-        musicInterval = null;
+      pendingPlay = false;
+      if (ytPlayerReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        try {
+          ytPlayer.pauseVideo();
+        } catch (e) {}
       }
+      isMusicPlaying = false;
       actualizarBotonMusica();
     }
 
@@ -2040,26 +2146,43 @@
       if (isMusicPlaying) {
         detenerMusica();
       } else {
-        iniciarMusicaSuave();
+        iniciarMusica();
       }
     }
 
     function actualizarBotonMusica() {
-      if (!musicToggleBtn) return;
-      if (isMusicPlaying) {
-        musicToggleBtn.classList.add('playing');
-        if (musicIconOn) musicIconOn.style.display = 'block';
-        if (musicIconOff) musicIconOff.style.display = 'none';
-      } else {
-        musicToggleBtn.classList.remove('playing');
-        if (musicIconOn) musicIconOn.style.display = 'none';
-        if (musicIconOff) musicIconOff.style.display = 'block';
+      if (musicToggleBtn) {
+        if (isMusicPlaying) {
+          musicToggleBtn.classList.add('playing');
+          if (musicIconOn) musicIconOn.style.display = 'block';
+          if (musicIconOff) musicIconOff.style.display = 'none';
+        } else {
+          musicToggleBtn.classList.remove('playing');
+          if (musicIconOn) musicIconOn.style.display = 'none';
+          if (musicIconOff) musicIconOff.style.display = 'block';
+        }
+      }
+      if (inlineMusicBtn) {
+        if (isMusicPlaying) {
+          inlineMusicBtn.classList.add('playing');
+          if (inlinePlayIcon) inlinePlayIcon.style.display = 'none';
+          if (inlinePauseIcon) inlinePauseIcon.style.display = 'block';
+        } else {
+          inlineMusicBtn.classList.remove('playing');
+          if (inlinePlayIcon) inlinePlayIcon.style.display = 'block';
+          if (inlinePauseIcon) inlinePauseIcon.style.display = 'none';
+        }
       }
     }
 
     if (musicToggleBtn) {
       musicToggleBtn.addEventListener('click', toggleMusica);
     }
+    if (inlineMusicBtn) {
+      inlineMusicBtn.addEventListener('click', toggleMusica);
+    }
+
+    cargarYouTubeAPI();
   </script>
 </body>
 </html>
